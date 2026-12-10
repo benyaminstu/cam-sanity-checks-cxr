@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "Code for: Sanity checks and image-independent baselines for class-activation maps in chest X-ray pneumonia classification"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/benyaminstu/cam-sanity-checks-cxr"
+authors:
+  - family-names: Mahtabi
+    given-names: Benyamin
+    affiliation: "Department of Computer Engineering, Faculty of Engineering and Technology, Shahid Ashrafi Esfahani University, Isfahan, Iran"
+  - family-names: Nasr-Esfahani
+    given-names: Ebrahim
+    affiliation: "Department of Computer Engineering, Faculty of Engineering and Technology, Shahid Ashrafi Esfahani University, Isfahan, Iran"
+  - family-names: Yaraghi
+    given-names: Shokufeh
+    affiliation: "Department of Computer Engineering, Faculty of Engineering and Technology, Shahid Ashrafi Esfahani University, Isfahan, Iran"
+  - family-names: Khosravi
+    given-names: Samiyeh
+    affiliation: "Department of Computer Engineering, Faculty of Electrical and Computer Engineering, University of Birjand, Birjand, Iran"
+keywords:
+  - explainable AI
+  - class activation maps
+  - Grad-CAM
+  - sanity checks
+  - chest X-ray
+  - pneumonia
