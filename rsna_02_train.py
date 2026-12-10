@@ -111,7 +111,7 @@ def make_augmenter(seed):
 
 def scale_for_model(x, model_name, mode="standard"):
     """x: float32 tensor in 0..255. Must stay identical to rsna_common.to_model_input
-    and xai_core.preprocess_for_model (checked by a test)."""
+    and xai_core.preprocess_for_model."""
     if mode == "legacy":
         if model_name == "EfficientNetB0":
             return tf.keras.applications.efficientnet.preprocess_input(x)

@@ -47,8 +47,9 @@ IMG_SIZE = (224, 224)
 # results are mathematically identical (inference mode: no dropout, BatchNorm
 # uses moving statistics).
 # Peak RAM grows ~150 MB per image in the batch for ResNet50 (measured), so the
-# default is deliberately conservative. Raise it on machines with lots of RAM:
-#   PowerShell:  $env:XAI_BATCH = 16
+# default is deliberately conservative. Raise it on machines with lots of RAM, e.g.
+#   export XAI_BATCH=16          (Linux/macOS)
+#   $env:XAI_BATCH = 16          (Windows PowerShell)
 BATCH_SIZE = int(os.environ.get("XAI_BATCH", 8))
 
 _trapz = getattr(np, "trapezoid", None) or np.trapz
@@ -246,13 +247,13 @@ def score_cam(feat_model, logit_model, raw_img_01, model_name, explain_class,
         act = A[:, :, i]
         mn, mx = act.min(), act.max()
         if mx - mn < 1e-8:
-            continue   # skip genuinely flat channels - don't silently score them 0
+            continue   # flat channel: carries no spatial information, so it is skipped
         masks.append(cv2.resize((act - mn) / (mx - mn), (IMG_SIZE[1], IMG_SIZE[0])))
         valid_idxs.append(i)
 
     if not valid_idxs:
-        # Every inspected channel was flat - genuinely degenerate feature
-        # map, not a code artifact. Return a flat zero heatmap honestly.
+        # Every inspected channel was flat: return an all-zero heatmap
+        # (reported through n_valid = 0 in the diagnostics).
         return np.zeros((H, W), dtype=np.float32), {"n_valid": 0, "n_checked": k}
 
     def frames():

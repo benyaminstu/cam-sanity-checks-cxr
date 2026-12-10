@@ -12,7 +12,7 @@
  Split: stratified by the 3-way class, 70% / 15% / 15% (train / val / test),
  fixed seed. One image per patientId in this dataset, so the split is
  per-image = per-patientId. (Patient identity cannot be verified beyond the
- patientId itself - state this as a limitation.)
+ patientId itself, a limitation noted in the paper.)
 
  Output (rsna_data/): rsna_224.npy (uint8, N x 224 x 224) and rsna_index.csv.
  Runtime: roughly 15-25 minutes for 26,684 DICOMs (parallel).

@@ -212,13 +212,13 @@ def run_model(name, eval_df, images, args):
     set_reinit_seed(args.seed)
     for frac in args.fractions:
         k = 0 if frac <= 0 else int(round(frac * len(backbone)))
-        todo = head + (backbone[len(backbone) - k:] if k else [])
-        for layer in todo:                              # progressive: layers randomized earlier stay random
+        to_randomize = head + (backbone[len(backbone) - k:] if k else [])
+        for layer in to_randomize:                              # progressive: layers randomized earlier stay random
             if id(layer) not in done:
                 reinit_layer(layer)
                 done.add(id(layer))
         rand = gradcams(model, name, images, rows)
-        sig = weight_signature(todo)
+        sig = weight_signature(to_randomize)
         for i, (a, b) in enumerate(zip(trained, rand)):
             pr, sp = corr_pair(a[0], b[0])                       # post-ReLU (as shown to a reader)
             if np.isfinite(a[1]).all() and np.isfinite(b[1]).all():
@@ -231,7 +231,7 @@ def run_model(name, eval_df, images, args):
                              "relu_blank": bool(np.isfinite(b[2]["cam_max"]) and b[2]["cam_max"] <= 0),
                              "act_mean": b[2]["act_mean"], "grad_absmean": b[2]["grad_absmean"],
                              "weight_signature": sig})
-        print(f"  stage '{stage_label(frac)}': randomized {len(todo)} layers | weight checksum {sig:.6f}")
+        print(f"  stage '{stage_label(frac)}': randomized {len(to_randomize)} layers | weight checksum {sig:.6f}")
     df = pd.DataFrame(out_rows)
     df.to_csv(os.path.join(args.out, f"{name}_cascading.csv"), index=False)
     return df

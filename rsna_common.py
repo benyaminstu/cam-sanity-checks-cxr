@@ -35,7 +35,7 @@ CLASS_NAMES = ["NORMAL", "PNEUMONIA"]          # label 0 / 1  (1 = lung opacity)
 def read_dicom_224(path):
     """DICOM -> (uint8 array (224,224), (orig_h, orig_w)).
     - MONOCHROME1 images are inverted so every image is 'bone = bright'.
-    - Per-image min-max scaling to 0..255 .
+    - Per-image min-max scaling to 0..255.
     - cv2.INTER_AREA for the 1024 -> 224 downscale."""
     import pydicom
     ds = pydicom.dcmread(path)
