@@ -2,7 +2,7 @@
 
 Code for the paper
 
-> B. Mahtabi, E. Nasr-Esfahani, S. Yaraghi, S. Khosravi. *Sanity checks and image-independent baselines for class-activation maps in chest X-ray pneumonia classification.* (under review)
+> B. Mahtabi, E. Nasr-Esfahani, S. Yaraghi, S. Khosravi. *Sanity checks and image-independent baselines for class-activation maps in chest X-ray pneumonia classification.* (manuscript submitted)
 
 Three CNNs (ResNet50, DenseNet121, EfficientNet-B0) are trained under one protocol on the RSNA Pneumonia Detection Challenge data. Their Grad-CAM, Grad-CAM++ and Score-CAM heatmaps are then tested with a model-randomization sanity check (output head, repeated random heads, cascading randomization), Insertion/Deletion faithfulness and localization against the radiologists' boxes, always next to image-independent baselines (Random, Center, Prior).
 
