@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 type: software
 title: "Code for: Sanity checks and image-independent baselines for class-activation maps in chest X-ray pneumonia classification"
-version: 1.0.0
+version: 1.0.1
 license: MIT
 repository-code: "https://github.com/benyaminstu/cam-sanity-checks-cxr"
 authors:
