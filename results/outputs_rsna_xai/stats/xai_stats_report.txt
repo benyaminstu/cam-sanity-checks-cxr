@@ -1,0 +1,314 @@
+==============================================================================
+ EVALUATION SET: 300 test images with radiologist boxes | models: ResNet50, DenseNet121, EfficientNetB0
+ mean box area = 14.6% of the image  -> a random point hits a box with p = 0.146
+ boxes per image: mean 1.76
+==============================================================================
+
+--- LOCALIZATION vs radiologist boxes (mean [95% bootstrap CI]) ---
+
+  Pointing Game
+    ResNet50        Grad-CAM    0.610 [0.557, 0.667]
+    ResNet50        Grad-CAM++  0.447 [0.390, 0.503]
+    ResNet50        Score-CAM   0.190 [0.147, 0.237]
+    DenseNet121     Grad-CAM    0.567 [0.510, 0.623]
+    DenseNet121     Grad-CAM++  0.253 [0.203, 0.303]
+    DenseNet121     Score-CAM   0.250 [0.203, 0.300]
+    EfficientNetB0  Grad-CAM    0.410 [0.353, 0.467]
+    EfficientNetB0  Grad-CAM++  0.227 [0.180, 0.273]
+    EfficientNetB0  Score-CAM   0.330 [0.277, 0.383]
+    baseline        Random      0.129 [0.114, 0.144]
+    baseline        Center      0.170 [0.127, 0.210]
+    baseline        Prior       0.637 [0.583, 0.693]
+
+  IoU (mean, t=0.3-0.7)
+    ResNet50        Grad-CAM    0.197 [0.183, 0.211]
+    ResNet50        Grad-CAM++  0.225 [0.212, 0.239]
+    ResNet50        Score-CAM   0.172 [0.158, 0.187]
+    DenseNet121     Grad-CAM    0.220 [0.206, 0.234]
+    DenseNet121     Grad-CAM++  0.169 [0.157, 0.183]
+    DenseNet121     Score-CAM   0.197 [0.183, 0.212]
+    EfficientNetB0  Grad-CAM    0.147 [0.134, 0.161]
+    EfficientNetB0  Grad-CAM++  0.113 [0.101, 0.126]
+    EfficientNetB0  Score-CAM   0.169 [0.153, 0.186]
+    baseline        Random      0.114 [0.107, 0.122]
+    baseline        Center      0.264 [0.248, 0.280]
+    baseline        Prior       0.304 [0.289, 0.321]
+
+  Energy in box
+    ResNet50        Grad-CAM    0.292 [0.273, 0.312]
+    ResNet50        Grad-CAM++  0.228 [0.213, 0.244]
+    ResNet50        Score-CAM   0.192 [0.178, 0.206]
+    DenseNet121     Grad-CAM    0.238 [0.222, 0.254]
+    DenseNet121     Grad-CAM++  0.184 [0.171, 0.198]
+    DenseNet121     Score-CAM   0.200 [0.186, 0.215]
+    EfficientNetB0  Grad-CAM    0.196 [0.181, 0.212]
+    EfficientNetB0  Grad-CAM++  0.215 [0.199, 0.233]
+    EfficientNetB0  Score-CAM   0.222 [0.204, 0.241]
+    baseline        Random      0.146 [0.135, 0.157]
+    baseline        Center      0.228 [0.212, 0.245]
+    baseline        Prior       0.360 [0.338, 0.385]
+
+  bbox-IoU (t=0.5)
+    ResNet50        Grad-CAM    0.264 [0.243, 0.285]
+    ResNet50        Grad-CAM++  0.196 [0.182, 0.211]
+    ResNet50        Score-CAM   0.130 [0.118, 0.142]
+    DenseNet121     Grad-CAM    0.212 [0.193, 0.230]
+    DenseNet121     Grad-CAM++  0.121 [0.111, 0.133]
+    DenseNet121     Score-CAM   0.131 [0.121, 0.142]
+    EfficientNetB0  Grad-CAM    0.188 [0.168, 0.208]
+    EfficientNetB0  Grad-CAM++  0.151 [0.131, 0.172]
+    EfficientNetB0  Score-CAM   0.167 [0.148, 0.186]
+    baseline        Random      0.111 [0.104, 0.119]
+    baseline        Center      0.179 [0.168, 0.191]
+    baseline        Prior       0.333 [0.309, 0.358]
+
+  Border energy (outer 12.5% frame; lower = better)
+    ResNet50        Grad-CAM    0.259 [0.244, 0.274]
+    ResNet50        Grad-CAM++  0.283 [0.277, 0.289]
+    ResNet50        Score-CAM   0.345 [0.337, 0.354]
+    DenseNet121     Grad-CAM    0.338 [0.327, 0.349]
+    DenseNet121     Grad-CAM++  0.352 [0.346, 0.357]
+    DenseNet121     Score-CAM   0.294 [0.289, 0.300]
+    EfficientNetB0  Grad-CAM    0.424 [0.412, 0.436]
+    EfficientNetB0  Grad-CAM++  0.332 [0.318, 0.345]
+    EfficientNetB0  Score-CAM   0.288 [0.274, 0.303]
+    baseline        Random      0.439 [0.438, 0.440]
+    baseline        Center      0.208 [0.208, 0.208]
+    baseline        Prior       0.037 [0.037, 0.037]
+
+  Centre baseline: width chosen as the strongest on this data (sigma = 0.30 x image size) -> conservative.
+  Centre-width sensitivity:
+ sigma_frac   pg  iou_mean  energy  bbox_iou  border
+       0.15 0.17    0.1464  0.3137    0.1863  0.0230
+       0.20 0.17    0.2203  0.2787    0.2159  0.0927
+       0.25 0.17    0.2578  0.2476    0.2040  0.1615
+       0.30 0.17    0.2638  0.2280    0.1788  0.2079
+       0.40 0.17    0.2475  0.2088    0.1388  0.2559
+
+--- Localization: methods vs baselines (primary metrics; adjusted within family x metric) ---
+
+  Pointing Game
+    ResNet50        Grad-CAM vs Random     diff +0.481  r=+0.83  p_Bonf=1.12e-29 ***  (Wilcoxon)
+    ResNet50        Grad-CAM vs Center     diff +0.440  r=+0.85  p_Bonf=1.81e-28 ***  (McNemar exact)
+    ResNet50        Grad-CAM vs Prior      diff -0.027  r=-0.07  p_Bonf=1 ns  (McNemar exact)
+    ResNet50        Grad-CAM++ vs Random   diff +0.318  r=+0.63  p_Bonf=1.7e-15 ***  (Wilcoxon)
+    ResNet50        Grad-CAM++ vs Center   diff +0.277  r=+0.65  p_Bonf=9.89e-13 ***  (McNemar exact)
+    ResNet50        Grad-CAM++ vs Prior    diff -0.190  r=-0.44  p_Bonf=1.81e-05 ***  (McNemar exact)
+    ResNet50        Score-CAM vs Random    diff +0.061  r=-0.08  p_Bonf=1 ns  (Wilcoxon)
+    ResNet50        Score-CAM vs Center    diff +0.020  r=+0.07  p_Bonf=1 ns  (McNemar exact)
+    ResNet50        Score-CAM vs Prior     diff -0.447  r=-0.76  p_Bonf=5.26e-25 ***  (McNemar exact)
+    DenseNet121     Grad-CAM vs Random     diff +0.438  r=+0.78  p_Bonf=7.99e-26 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM vs Center     diff +0.397  r=+0.78  p_Bonf=8.31e-23 ***  (McNemar exact)
+    DenseNet121     Grad-CAM vs Prior      diff -0.070  r=-0.16  p_Bonf=1 ns  (McNemar exact)
+    DenseNet121     Grad-CAM++ vs Random   diff +0.125  r=+0.16  p_Bonf=0.968 ns  (Wilcoxon)
+    DenseNet121     Grad-CAM++ vs Center   diff +0.083  r=+0.28  p_Bonf=0.285 ns  (McNemar exact)
+    DenseNet121     Grad-CAM++ vs Prior    diff -0.383  r=-0.70  p_Bonf=3.64e-19 ***  (McNemar exact)
+    DenseNet121     Score-CAM vs Random    diff +0.121  r=+0.15  p_Bonf=1 ns  (Wilcoxon)
+    DenseNet121     Score-CAM vs Center    diff +0.080  r=+0.27  p_Bonf=0.401 ns  (McNemar exact)
+    DenseNet121     Score-CAM vs Prior     diff -0.387  r=-0.72  p_Bonf=2.66e-20 ***  (McNemar exact)
+    EfficientNetB0  Grad-CAM vs Random     diff +0.281  r=+0.58  p_Bonf=6.26e-13 ***  (Wilcoxon)
+    EfficientNetB0  Grad-CAM vs Center     diff +0.240  r=+0.58  p_Bonf=1.36e-09 ***  (McNemar exact)
+    EfficientNetB0  Grad-CAM vs Prior      diff -0.227  r=-0.47  p_Bonf=4.4e-07 ***  (McNemar exact)
+    EfficientNetB0  Grad-CAM++ vs Random   diff +0.098  r=+0.07  p_Bonf=1 ns  (Wilcoxon)
+    EfficientNetB0  Grad-CAM++ vs Center   diff +0.057  r=+0.20  p_Bonf=1 ns  (McNemar exact)
+    EfficientNetB0  Grad-CAM++ vs Prior    diff -0.410  r=-0.75  p_Bonf=1.14e-22 ***  (McNemar exact)
+    EfficientNetB0  Score-CAM vs Random    diff +0.201  r=+0.41  p_Bonf=3.31e-06 ***  (Wilcoxon)
+    EfficientNetB0  Score-CAM vs Center    diff +0.160  r=+0.47  p_Bonf=5.8e-05 ***  (McNemar exact)
+    EfficientNetB0  Score-CAM vs Prior     diff -0.307  r=-0.64  p_Bonf=9.07e-14 ***  (McNemar exact)
+
+  IoU (mean, t=0.3-0.7)
+    ResNet50        Grad-CAM vs Random     diff +0.083  r=+0.63  p_Bonf=7.53e-20 ***  (Wilcoxon)
+    ResNet50        Grad-CAM vs Center     diff -0.067  r=-0.43  p_Bonf=1.88e-09 ***  (Wilcoxon)
+    ResNet50        Grad-CAM vs Prior      diff -0.107  r=-0.65  p_Bonf=5.13e-21 ***  (Wilcoxon)
+    ResNet50        Grad-CAM++ vs Random   diff +0.111  r=+0.90  p_Bonf=5.62e-40 ***  (Wilcoxon)
+    ResNet50        Grad-CAM++ vs Center   diff -0.038  r=-0.36  p_Bonf=1.62e-06 ***  (Wilcoxon)
+    ResNet50        Grad-CAM++ vs Prior    diff -0.079  r=-0.63  p_Bonf=6.8e-20 ***  (Wilcoxon)
+    ResNet50        Score-CAM vs Random    diff +0.058  r=+0.61  p_Bonf=2.31e-18 ***  (Wilcoxon)
+    ResNet50        Score-CAM vs Center    diff -0.092  r=-0.75  p_Bonf=6.96e-28 ***  (Wilcoxon)
+    ResNet50        Score-CAM vs Prior     diff -0.132  r=-0.79  p_Bonf=6.02e-31 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM vs Random     diff +0.106  r=+0.83  p_Bonf=6.36e-34 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM vs Center     diff -0.044  r=-0.36  p_Bonf=1.84e-06 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM vs Prior      diff -0.084  r=-0.58  p_Bonf=5.52e-17 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM++ vs Random   diff +0.055  r=+0.66  p_Bonf=1.24e-21 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM++ vs Center   diff -0.094  r=-0.81  p_Bonf=6.14e-33 ***  (Wilcoxon)
+    DenseNet121     Grad-CAM++ vs Prior    diff -0.135  r=-0.84  p_Bonf=2.09e-35 ***  (Wilcoxon)
+    DenseNet121     Score-CAM vs Random    diff +0.083  r=+0.80  p_Bonf=6.21e-32 ***  (Wilcoxon)
+    DenseNet121     Score-CAM vs Center    diff -0.067  r=-0.69  p_Bonf=5.78e-24 ***  (Wilcoxon)
+    DenseNet121     Score-CAM vs Prior     diff -0.107  r=-0.74  p_Bonf=4.01e-27 ***  (Wilcoxon)
+    EfficientNetB0  Grad-CAM vs Random     diff +0.033  r=+0.29  p_Bonf=0.000285 ***  (Wilcoxon)
+    EfficientNetB0  Grad-CAM vs Center     diff -0.116  r=-0.80  p_Bonf=2.02e-31 ***  (Wilcoxon)
+    EfficientNetB0  Grad-CAM vs Prior      diff -0.157  r=-0.88  p_Bonf=7.8e-39 ***  (Wilcoxon)
+    EfficientNetB0  Grad-CAM++ vs Random   diff -0.001  r=-0.08  p_Bonf=1 ns  (Wilcoxon)
+    EfficientNetB0  Grad-CAM++ vs Center   diff -0.151  r=-0.88  p_Bonf=2.2e-38 ***  (Wilcoxon)
+    EfficientNetB0  Grad-CAM++ vs Prior    diff -0.191  r=-0.93  p_Bonf=1.41e-42 ***  (Wilcoxon)
+    EfficientNetB0  Score-CAM vs Random    diff +0.055  r=+0.44  p_Bonf=1.34e-09 ***  (Wilcoxon)
+    EfficientNetB0  Score-CAM vs Center    diff -0.095  r=-0.67  p_Bonf=2.79e-22 ***  (Wilcoxon)
+    EfficientNetB0  Score-CAM vs Prior     diff -0.135  r=-0.78  p_Bonf=1.92e-30 ***  (Wilcoxon)
+
+--- BEYOND THE PRIOR: Pointing Game split by whether the static prior's best point hits a box ---
+
+  prior_misses (n=109; the prior scores 0 here by definition; Random 0.081, Center 0.193)
+    ResNet50        Grad-CAM    PG 0.477 [0.385, 0.569]  vs Random +0.396  p_Bonf=8.38e-08 *** (Wilcoxon)  |  vs Center +0.284  p_Bonf=1.41e-05 *** (McNemar exact)
+    ResNet50        Grad-CAM++  PG 0.339 [0.248, 0.431]  vs Random +0.259  p_Bonf=0.00272 ** (Wilcoxon)  |  vs Center +0.147  p_Bonf=0.163 ns (McNemar exact)
+    ResNet50        Score-CAM   PG 0.193 [0.119, 0.266]  vs Random +0.112  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.000  p_Bonf=1 ns (McNemar exact)
+    DenseNet121     Grad-CAM    PG 0.523 [0.431, 0.615]  vs Random +0.442  p_Bonf=8.68e-09 *** (Wilcoxon)  |  vs Center +0.330  p_Bonf=7.27e-06 *** (McNemar exact)
+    DenseNet121     Grad-CAM++  PG 0.229 [0.156, 0.312]  vs Random +0.149  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.037  p_Bonf=1 ns (McNemar exact)
+    DenseNet121     Score-CAM   PG 0.202 [0.128, 0.275]  vs Random +0.121  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.009  p_Bonf=1 ns (McNemar exact)
+    EfficientNetB0  Grad-CAM    PG 0.358 [0.266, 0.450]  vs Random +0.277  p_Bonf=0.000521 *** (Wilcoxon)  |  vs Center +0.165  p_Bonf=0.116 ns (McNemar exact)
+    EfficientNetB0  Grad-CAM++  PG 0.183 [0.119, 0.257]  vs Random +0.103  p_Bonf=1 ns (Wilcoxon)  |  vs Center -0.009  p_Bonf=1 ns (McNemar exact)
+    EfficientNetB0  Score-CAM   PG 0.239 [0.165, 0.321]  vs Random +0.158  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.046  p_Bonf=1 ns (McNemar exact)
+
+  prior_hits (n=191; the prior scores 1 here by definition; Random 0.156, Center 0.157)
+    ResNet50        Grad-CAM    PG 0.686 [0.618, 0.749]  vs Random +0.530  p_Bonf=3.73e-22 *** (Wilcoxon)  |  vs Center +0.529  p_Bonf=4.05e-23 *** (McNemar exact)
+    ResNet50        Grad-CAM++  PG 0.508 [0.440, 0.576]  vs Random +0.352  p_Bonf=1.8e-12 *** (Wilcoxon)  |  vs Center +0.351  p_Bonf=1.12e-11 *** (McNemar exact)
+    ResNet50        Score-CAM   PG 0.188 [0.136, 0.246]  vs Random +0.032  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.031  p_Bonf=1 ns (McNemar exact)
+    DenseNet121     Grad-CAM    PG 0.592 [0.524, 0.660]  vs Random +0.436  p_Bonf=1.92e-17 *** (Wilcoxon)  |  vs Center +0.435  p_Bonf=3.28e-17 *** (McNemar exact)
+    DenseNet121     Grad-CAM++  PG 0.267 [0.204, 0.330]  vs Random +0.111  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.110  p_Bonf=0.156 ns (McNemar exact)
+    DenseNet121     Score-CAM   PG 0.277 [0.220, 0.340]  vs Random +0.121  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.120  p_Bonf=0.0683 ns (McNemar exact)
+    EfficientNetB0  Grad-CAM    PG 0.440 [0.372, 0.508]  vs Random +0.284  p_Bonf=3.64e-09 *** (Wilcoxon)  |  vs Center +0.283  p_Bonf=3.49e-08 *** (McNemar exact)
+    EfficientNetB0  Grad-CAM++  PG 0.251 [0.194, 0.314]  vs Random +0.095  p_Bonf=1 ns (Wilcoxon)  |  vs Center +0.094  p_Bonf=0.492 ns (McNemar exact)
+    EfficientNetB0  Score-CAM   PG 0.382 [0.314, 0.450]  vs Random +0.226  p_Bonf=8.77e-06 *** (Wilcoxon)  |  vs Center +0.225  p_Bonf=1.1e-05 *** (McNemar exact)
+
+--- FIDELITY: Insertion - Deletion (probability space; mean [95% CI]) ---
+
+  ResNet50  (n=100; p(blurred image)=0.042, p(original)=0.741)
+    Grad-CAM    ins 0.666 | del 0.493 | I-D +0.173 [+0.152, +0.194]
+    Grad-CAM++  ins 0.639 | del 0.514 | I-D +0.125 [+0.102, +0.148]
+    Score-CAM   ins 0.616 | del 0.535 | I-D +0.081 [+0.060, +0.102]
+    Random      ins 0.694 | del 0.694 | I-D +0.000 [-0.005, +0.006]
+    Center      ins 0.572 | del 0.603 | I-D -0.032 [-0.059, -0.005]
+    Prior       ins 0.580 | del 0.608 | I-D -0.029 [-0.056, -0.002]
+      Grad-CAM vs Random     diff +0.173  r=+0.98  p_Bonf=4.05e-16 ***
+      Grad-CAM vs Center     diff +0.204  r=+0.98  p_Bonf=3.39e-16 ***
+      Grad-CAM vs Prior      diff +0.202  r=+0.97  p_Bonf=8.24e-16 ***
+      Grad-CAM++ vs Random   diff +0.125  r=+0.85  p_Bonf=4.21e-12 ***
+      Grad-CAM++ vs Center   diff +0.157  r=+0.95  p_Bonf=5.94e-15 ***
+      Grad-CAM++ vs Prior    diff +0.154  r=+0.96  p_Bonf=2.73e-15 ***
+      Score-CAM vs Random    diff +0.081  r=+0.70  p_Bonf=4.22e-08 ***
+      Score-CAM vs Center    diff +0.112  r=+0.73  p_Bonf=8.27e-09 ***
+      Score-CAM vs Prior     diff +0.110  r=+0.75  p_Bonf=2.19e-09 ***
+
+  DenseNet121  (n=100; p(blurred image)=0.159, p(original)=0.780)
+    Grad-CAM    ins 0.703 | del 0.536 | I-D +0.166 [+0.149, +0.184]
+    Grad-CAM++  ins 0.660 | del 0.581 | I-D +0.079 [+0.058, +0.099]
+    Score-CAM   ins 0.624 | del 0.604 | I-D +0.020 [-0.000, +0.040]
+    Random      ins 0.790 | del 0.785 | I-D +0.004 [-0.001, +0.010]
+    Center      ins 0.579 | del 0.654 | I-D -0.075 [-0.099, -0.052]
+    Prior       ins 0.613 | del 0.650 | I-D -0.037 [-0.061, -0.014]
+      Grad-CAM vs Random     diff +0.162  r=+0.99  p_Bonf=2.59e-16 ***
+      Grad-CAM vs Center     diff +0.242  r=+1.00  p_Bonf=1.05e-16 ***
+      Grad-CAM vs Prior      diff +0.204  r=+1.00  p_Bonf=1.26e-16 ***
+      Grad-CAM++ vs Random   diff +0.075  r=+0.69  p_Bonf=5.11e-08 ***
+      Grad-CAM++ vs Center   diff +0.154  r=+0.91  p_Bonf=5.81e-14 ***
+      Grad-CAM++ vs Prior    diff +0.116  r=+0.78  p_Bonf=3.91e-10 ***
+      Score-CAM vs Random    diff +0.015  r=+0.16  p_Bonf=1 ns
+      Score-CAM vs Center    diff +0.095  r=+0.77  p_Bonf=5.58e-10 ***
+      Score-CAM vs Prior     diff +0.057  r=+0.48  p_Bonf=0.000832 ***
+
+  EfficientNetB0  (n=100; p(blurred image)=0.602, p(original)=0.803)
+    Grad-CAM    ins 0.782 | del 0.590 | I-D +0.192 [+0.168, +0.215]
+    Grad-CAM++  ins 0.713 | del 0.683 | I-D +0.030 [+0.005, +0.056]
+    Score-CAM   ins 0.691 | del 0.683 | I-D +0.008 [-0.017, +0.034]
+    Random      ins 0.758 | del 0.757 | I-D +0.001 [-0.004, +0.005]
+    Center      ins 0.645 | del 0.672 | I-D -0.027 [-0.055, +0.001]
+    Prior       ins 0.655 | del 0.698 | I-D -0.043 [-0.070, -0.017]
+      Grad-CAM vs Random     diff +0.191  r=+0.96  p_Bonf=2.36e-15 ***
+      Grad-CAM vs Center     diff +0.219  r=+0.97  p_Bonf=9.83e-16 ***
+      Grad-CAM vs Prior      diff +0.235  r=+0.99  p_Bonf=2.84e-16 ***
+      Grad-CAM++ vs Random   diff +0.030  r=+0.22  p_Bonf=1 ns
+      Grad-CAM++ vs Center   diff +0.058  r=+0.44  p_Bonf=0.00426 **
+      Grad-CAM++ vs Prior    diff +0.074  r=+0.57  p_Bonf=1.86e-05 ***
+      Score-CAM vs Random    diff +0.007  r=+0.06  p_Bonf=1 ns
+      Score-CAM vs Center    diff +0.035  r=+0.34  p_Bonf=0.0848 ns
+      Score-CAM vs Prior     diff +0.051  r=+0.48  p_Bonf=0.000939 ***
+
+--- SANITY (trained vs randomized head; pass = upper 95% CI of mean Spearman < 0.5) ---
+         model     method  n  spearman_mean  spearman_ci_lo  spearman_ci_hi  frac_spearman_gt_0.5  passes
+      ResNet50   Grad-CAM 40         -0.037          -0.109           0.035                 0.000    True
+      ResNet50 Grad-CAM++ 40          0.901           0.884           0.917                 1.000   False
+      ResNet50  Score-CAM 40          0.816           0.776           0.852                 0.975   False
+   DenseNet121   Grad-CAM 40          0.015          -0.065           0.094                 0.050    True
+   DenseNet121 Grad-CAM++ 40          0.850           0.820           0.876                 1.000   False
+   DenseNet121  Score-CAM 40          0.866           0.826           0.902                 1.000   False
+EfficientNetB0   Grad-CAM 40         -0.135          -0.213          -0.061                 0.000    True
+EfficientNetB0 Grad-CAM++ 40          0.894           0.876           0.909                 1.000   False
+EfficientNetB0  Score-CAM 40          0.778           0.712           0.833                 0.925   False
+  Note: only the output head was re-initialized (not a cascading randomization) and the explained class is PNEUMONIA for both models.
+
+--- Method ranking (method vs method, primary metrics, adjusted) ---
+
+  localization: method vs method | Pointing Game
+    ResNet50        Grad-CAM vs Grad-CAM++   diff +0.163 r=+0.58 p_Bonf=7.57e-07 ***
+    ResNet50        Grad-CAM vs Score-CAM    diff +0.420 r=+0.91 p_Bonf=4.65e-31 ***
+    ResNet50        Grad-CAM++ vs Score-CAM  diff +0.257 r=+0.71 p_Bonf=1.99e-13 ***
+    DenseNet121     Grad-CAM vs Grad-CAM++   diff +0.313 r=+0.72 p_Bonf=8.03e-17 ***
+    DenseNet121     Grad-CAM vs Score-CAM    diff +0.317 r=+0.66 p_Bonf=3.93e-15 ***
+    DenseNet121     Grad-CAM++ vs Score-CAM  diff +0.003 r=+0.02 p_Bonf=1 ns
+    EfficientNetB0  Grad-CAM vs Grad-CAM++   diff +0.183 r=+0.58 p_Bonf=1.05e-07 ***
+    EfficientNetB0  Grad-CAM vs Score-CAM    diff +0.080 r=+0.27 p_Bonf=0.134 ns
+    EfficientNetB0  Grad-CAM++ vs Score-CAM  diff -0.103 r=-0.56 p_Bonf=0.000297 ***
+
+  localization: method vs method | IoU (mean, t=0.3-0.7)
+    ResNet50        Grad-CAM vs Grad-CAM++   diff -0.028 r=-0.29 p_Bonf=0.000106 ***
+    ResNet50        Grad-CAM vs Score-CAM    diff +0.025 r=+0.18 p_Bonf=0.0522 ns
+    ResNet50        Grad-CAM++ vs Score-CAM  diff +0.053 r=+0.63 p_Bonf=1.87e-20 ***
+    DenseNet121     Grad-CAM vs Grad-CAM++   diff +0.051 r=+0.50 p_Bonf=6.83e-13 ***
+    DenseNet121     Grad-CAM vs Score-CAM    diff +0.023 r=+0.21 p_Bonf=0.0181 *
+    DenseNet121     Grad-CAM++ vs Score-CAM  diff -0.028 r=-0.51 p_Bonf=1.09e-13 ***
+    EfficientNetB0  Grad-CAM vs Grad-CAM++   diff +0.034 r=+0.37 p_Bonf=3.73e-07 ***
+    EfficientNetB0  Grad-CAM vs Score-CAM    diff -0.022 r=-0.21 p_Bonf=0.0124 *
+    EfficientNetB0  Grad-CAM++ vs Score-CAM  diff -0.056 r=-0.67 p_Bonf=6.1e-21 ***
+
+  fidelity: method vs method | ins_minus_del
+    ResNet50        Grad-CAM vs Grad-CAM++   diff +0.048 r=+0.46 p_Bonf=0.000525 ***
+    ResNet50        Grad-CAM vs Score-CAM    diff +0.092 r=+0.68 p_Bonf=3.7e-08 ***
+    ResNet50        Grad-CAM++ vs Score-CAM  diff +0.044 r=+0.48 p_Bonf=0.000277 ***
+    DenseNet121     Grad-CAM vs Grad-CAM++   diff +0.087 r=+0.76 p_Bonf=4.41e-10 ***
+    DenseNet121     Grad-CAM vs Score-CAM    diff +0.147 r=+0.93 p_Bonf=7.72e-15 ***
+    DenseNet121     Grad-CAM++ vs Score-CAM  diff +0.059 r=+0.73 p_Bonf=1.89e-09 ***
+    EfficientNetB0  Grad-CAM vs Grad-CAM++   diff +0.161 r=+0.91 p_Bonf=2.35e-14 ***
+    EfficientNetB0  Grad-CAM vs Score-CAM    diff +0.184 r=+0.92 p_Bonf=1.11e-14 ***
+    EfficientNetB0  Grad-CAM++ vs Score-CAM  diff +0.022 r=+0.34 p_Bonf=0.0316 *
+
+--- Model vs model (same method, same images; primary metrics) ---
+
+  localization: model vs model | Pointing Game
+    Grad-CAM    ResNet50 vs DenseNet121      diff +0.043 r=+0.11 p_Bonf=1 ns
+    Grad-CAM    ResNet50 vs EfficientNetB0   diff +0.200 r=+0.52 p_Bonf=1.88e-07 ***
+    Grad-CAM    DenseNet121 vs EfficientNetB0 diff +0.157 r=+0.36 p_Bonf=0.000442 ***
+    Grad-CAM++  ResNet50 vs DenseNet121      diff +0.193 r=+0.48 p_Bonf=1.01e-06 ***
+    Grad-CAM++  ResNet50 vs EfficientNetB0   diff +0.220 r=+0.58 p_Bonf=3.23e-09 ***
+    Grad-CAM++  DenseNet121 vs EfficientNetB0 diff +0.027 r=+0.10 p_Bonf=1 ns
+    Score-CAM   ResNet50 vs DenseNet121      diff -0.060 r=-0.20 p_Bonf=0.653 ns
+    Score-CAM   ResNet50 vs EfficientNetB0   diff -0.140 r=-0.43 p_Bonf=0.000238 ***
+    Score-CAM   DenseNet121 vs EfficientNetB0 diff -0.080 r=-0.26 p_Bonf=0.144 ns
+
+  localization: model vs model | IoU (mean, t=0.3-0.7)
+    Grad-CAM    ResNet50 vs DenseNet121      diff -0.023 r=-0.24 p_Bonf=0.00282 **
+    Grad-CAM    ResNet50 vs EfficientNetB0   diff +0.050 r=+0.40 p_Bonf=2.08e-08 ***
+    Grad-CAM    DenseNet121 vs EfficientNetB0 diff +0.073 r=+0.63 p_Bonf=4.24e-20 ***
+    Grad-CAM++  ResNet50 vs DenseNet121      diff +0.056 r=+0.59 p_Bonf=1.16e-17 ***
+    Grad-CAM++  ResNet50 vs EfficientNetB0   diff +0.112 r=+0.83 p_Bonf=8.41e-35 ***
+    Grad-CAM++  DenseNet121 vs EfficientNetB0 diff +0.056 r=+0.55 p_Bonf=8.43e-16 ***
+    Score-CAM   ResNet50 vs DenseNet121      diff -0.025 r=-0.24 p_Bonf=0.00311 **
+    Score-CAM   ResNet50 vs EfficientNetB0   diff +0.003 r=+0.04 p_Bonf=1 ns
+    Score-CAM   DenseNet121 vs EfficientNetB0 diff +0.028 r=+0.24 p_Bonf=0.00361 **
+
+  fidelity: model vs model | ins_minus_del
+    Grad-CAM    ResNet50 vs DenseNet121      diff +0.006 r=+0.05 p_Bonf=1 ns
+    Grad-CAM    ResNet50 vs EfficientNetB0   diff -0.019 r=-0.16 p_Bonf=1 ns
+    Grad-CAM    DenseNet121 vs EfficientNetB0 diff -0.025 r=-0.21 p_Bonf=0.57 ns
+    Grad-CAM++  ResNet50 vs DenseNet121      diff +0.046 r=+0.33 p_Bonf=0.0334 *
+    Grad-CAM++  ResNet50 vs EfficientNetB0   diff +0.095 r=+0.67 p_Bonf=5.48e-08 ***
+    Grad-CAM++  DenseNet121 vs EfficientNetB0 diff +0.049 r=+0.38 p_Bonf=0.0098 **
+    Score-CAM   ResNet50 vs DenseNet121      diff +0.061 r=+0.46 p_Bonf=0.000634 ***
+    Score-CAM   ResNet50 vs EfficientNetB0   diff +0.073 r=+0.50 p_Bonf=0.00015 ***
+    Score-CAM   DenseNet121 vs EfficientNetB0 diff +0.012 r=+0.04 p_Bonf=1 ns
+
+Figures:
+  outputs_rsna_xai\stats\fig_xai_localization.png
+  outputs_rsna_xai\stats\fig_xai_fidelity.png
+  outputs_rsna_xai\stats\fig_xai_sanity.png
+  outputs_rsna_xai\stats\fig_xai_qualitative_ResNet50.png
+  outputs_rsna_xai\stats\fig_xai_qualitative_DenseNet121.png
+  outputs_rsna_xai\stats\fig_xai_qualitative_EfficientNetB0.png

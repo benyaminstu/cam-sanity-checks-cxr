@@ -1,0 +1,30 @@
+{
+  "args": {
+    "models": [
+      "ResNet50",
+      "DenseNet121",
+      "EfficientNetB0"
+    ],
+    "seed": 42,
+    "batch": 16,
+    "epochs1": 8,
+    "epochs2": 10,
+    "patience": 4,
+    "lr": 0.0001,
+    "train_fraction": 1.0,
+    "pilot": false,
+    "smoke": false,
+    "preprocess": "standard",
+    "eval_only": false,
+    "out": "outputs_rsna_train"
+  },
+  "tf_version": "2.15.0",
+  "n_train": 18678,
+  "n_val": 4003,
+  "n_test": 4003,
+  "class_weight": {
+    "0": 0.6454042847270214,
+    "1": 2.219344106463878
+  },
+  "train_minutes": 247.4
+}

@@ -1,0 +1,51 @@
+==========================================================================================
+ CASCADING RANDOMIZATION of Grad-CAM (trained vs progressively randomized network)
+ first 300 evaluation images | explained class PNEUMONIA | 7x7 maps | --seed 42
+ pass = upper 95% bootstrap CI of the mean Spearman < 0.5
+ post-ReLU = map as shown to a reader (undefined when the map is all zero); pre-ReLU = map before the final ReLU
+ relu_blank = share of images whose pre-ReLU map is <= 0 everywhere (= post-ReLU map all zero)
+==========================================================================================
+
+  ResNet50
+    head only              blank 0.00 | act 0.367 | |grad| 0.000475
+        post-ReLU n=300 (undefined   0)  Spearman +0.269 [+0.245, +0.293]  >0.5: 0.173  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.207 [+0.181, +0.234]  >0.5: 0.117  PASS
+    head + last 25%        blank 0.00 | act 0.435 | |grad| 0.000448
+        post-ReLU n=300 (undefined   0)  Spearman -0.081 [-0.100, -0.061]  >0.5: 0.000  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman -0.086 [-0.106, -0.068]  >0.5: 0.000  PASS
+    head + last 50%        blank 0.00 | act 0.382 | |grad| 0.000433
+        post-ReLU n=300 (undefined   0)  Spearman -0.262 [-0.284, -0.240]  >0.5: 0.000  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman -0.258 [-0.279, -0.236]  >0.5: 0.003  PASS
+    100% (fully random)    blank 0.00 | act 2.24 | |grad| 0.000467
+        post-ReLU n=300 (undefined   0)  Spearman -0.049 [-0.077, -0.021]  >0.5: 0.007  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman -0.025 [-0.053, +0.005]  >0.5: 0.007  PASS
+
+  DenseNet121
+    head only              blank 0.00 | act 0.46 | |grad| 0.000618
+        post-ReLU n=300 (undefined   0)  Spearman -0.028 [-0.061, +0.005]  >0.5: 0.037  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman -0.033 [-0.067, +0.001]  >0.5: 0.037  PASS
+    head + last 25%        blank 0.00 | act 0.0248 | |grad| 0.000611
+        post-ReLU n=300 (undefined   0)  Spearman +0.055 [+0.032, +0.078]  >0.5: 0.000  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.058 [+0.034, +0.080]  >0.5: 0.000  PASS
+    head + last 50%        blank 0.00 | act 0.0248 | |grad| 0.000611
+        post-ReLU n=300 (undefined   0)  Spearman +0.017 [-0.004, +0.037]  >0.5: 0.000  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.017 [-0.003, +0.037]  >0.5: 0.000  PASS
+    100% (fully random)    blank 0.00 | act 0.0231 | |grad| 0.000622
+        post-ReLU n=300 (undefined   0)  Spearman +0.007 [-0.024, +0.037]  >0.5: 0.033  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.010 [-0.021, +0.040]  >0.5: 0.030  PASS
+
+  EfficientNetB0
+    head only              blank 0.00 | act 0.125 | |grad| 0.000581
+        post-ReLU n=300 (undefined   0)  Spearman +0.099 [+0.070, +0.127]  >0.5: 0.070  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.082 [+0.053, +0.111]  >0.5: 0.063  PASS
+    head + last 25%        blank 0.00 | act 0.728 | |grad| 0.000621
+        post-ReLU n=300 (undefined   0)  Spearman +0.062 [+0.037, +0.087]  >0.5: 0.007  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.052 [+0.026, +0.077]  >0.5: 0.007  PASS
+    head + last 50%        blank 0.00 | act 6.4 | |grad| 0.000622
+        post-ReLU n=300 (undefined   0)  Spearman +0.014 [-0.015, +0.043]  >0.5: 0.027  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.001 [-0.029, +0.031]  >0.5: 0.027  PASS
+    100% (fully random)    blank 0.00 | act -2.44e-07 | |grad| 0.000589
+        post-ReLU n=300 (undefined   0)  Spearman +0.034 [+0.014, +0.055]  >0.5: 0.007  PASS
+        pre-ReLU  n=300 (undefined   0)  Spearman +0.039 [+0.018, +0.061]  >0.5: 0.007  PASS
+
+  Note: Grad-CAM only. Grad-CAM++ and Score-CAM were not rerun (already correlated 0.84-0.93 at the head-only stage).

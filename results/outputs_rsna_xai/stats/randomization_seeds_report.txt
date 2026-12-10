@@ -1,0 +1,31 @@
+======================================================================================
+ PART A - head-only randomization repeated with several random heads (trained vs random head)
+ Spearman correlation, mean [95% bootstrap CI]; images: first 40 (= Table 4) and all 300
+ random-head seeds: [42, 0, 1, 2, 3]  (42 = the seed used for Table 4)
+======================================================================================
+
+  ResNet50
+    Grad-CAM    first 40  per seed -> 42: -0.037 | 0: +0.010 | 1: +0.039 | 2: +0.051 | 3: -0.048   range [-0.048, +0.051]
+    Grad-CAM    all 300   per seed -> 42: -0.042 | 0: -0.018 | 1: +0.073 | 2: -0.026 | 3: -0.043   range [-0.043, +0.073]
+    Grad-CAM++  first 40  per seed -> 42: +0.901 | 0: +0.925 | 1: +0.910 | 2: +0.908 | 3: +0.893   range [+0.893, +0.925]
+    Grad-CAM++  all 300   per seed -> 42: +0.895 | 0: +0.920 | 1: +0.906 | 2: +0.901 | 3: +0.889   range [+0.889, +0.920]
+
+  DenseNet121
+    Grad-CAM    first 40  per seed -> 42: +0.015 | 0: -0.107 | 1: -0.014 | 2: +0.217 | 3: +0.080   range [-0.107, +0.217]
+    Grad-CAM    all 300   per seed -> 42: +0.025 | 0: -0.057 | 1: +0.038 | 2: +0.139 | 3: +0.045   range [-0.057, +0.139]
+    Grad-CAM++  first 40  per seed -> 42: +0.850 | 0: +0.844 | 1: +0.842 | 2: +0.856 | 3: +0.844   range [+0.842, +0.856]
+    Grad-CAM++  all 300   per seed -> 42: +0.842 | 0: +0.847 | 1: +0.850 | 2: +0.849 | 3: +0.841   range [+0.841, +0.850]
+
+  EfficientNetB0
+    Grad-CAM    first 40  per seed -> 42: -0.135 | 0: +0.038 | 1: +0.032 | 2: +0.077 | 3: -0.014   range [-0.135, +0.077]
+    Grad-CAM    all 300   per seed -> 42: -0.107 | 0: +0.024 | 1: +0.040 | 2: +0.110 | 3: -0.038   range [-0.107, +0.110]
+    Grad-CAM++  first 40  per seed -> 42: +0.894 | 0: +0.921 | 1: +0.913 | 2: +0.914 | 3: +0.918   range [+0.894, +0.921]
+    Grad-CAM++  all 300   per seed -> 42: +0.899 | 0: +0.924 | 1: +0.919 | 2: +0.923 | 3: +0.923   range [+0.899, +0.924]
+
+  Check against Table 4 (seed 42, first 40 images, Grad-CAM; Table 4: ResNet50 -0.037, DenseNet121 0.015, EfficientNet-B0 -0.135):
+    ResNet50        -0.037
+    DenseNet121     +0.015
+    EfficientNetB0  -0.135
+
+  Across 5 random heads (40 images), the per-head mean correlation of Grad-CAM ranged from -0.135 to +0.217 (largest upper CI limit +0.294; smallest lower CI limit -0.213).
+  Across 5 random heads (40 images), the per-head mean correlation of Grad-CAM++ ranged from +0.842 to +0.925 (largest upper CI limit +0.937; smallest lower CI limit +0.813).

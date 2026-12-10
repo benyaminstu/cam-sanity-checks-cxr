@@ -1,0 +1,25 @@
+# RSNA images and converted arrays (download them yourself; see README)
+/rsna-pneumonia-detection-challenge/
+/rsna_data/
+*.dcm
+*.zip
+
+# Trained models
+*.keras
+*.h5
+
+# Outputs of a new run (the paper's run is in results/)
+/outputs_*/
+/figures_300dpi/
+
+# Python, editors, OS
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

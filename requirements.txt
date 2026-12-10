@@ -1,0 +1,11 @@
+# TensorFlow 2.15 needs Python 3.9-3.11; a CPU is enough
+tensorflow==2.15.*
+numpy<2
+pandas
+scipy
+scikit-learn
+opencv-python
+pydicom
+matplotlib
+tqdm
+pillow

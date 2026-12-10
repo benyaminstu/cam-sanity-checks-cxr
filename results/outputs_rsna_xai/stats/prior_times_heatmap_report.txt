@@ -1,0 +1,32 @@
+==============================================================================
+ PRIOR x HEATMAP vs the Prior alone  (does the heatmap add information to the static prior?)
+ 300 evaluation images | product = Prior * heatmap, re-normalised | Bonferroni within metric (9 tests)
+==============================================================================
+
+  Pointing Game
+    Prior alone = 0.637
+    ResNet50        Grad-CAM    heatmap alone 0.610 | Prior x heatmap 0.737 | diff vs Prior +0.100 [+0.043, +0.160]  p_Bonf=0.011 * (McNemar exact)  gained 56 / lost 26 images
+    ResNet50        Grad-CAM++  heatmap alone 0.447 | Prior x heatmap 0.667 | diff vs Prior +0.030 [-0.027, +0.087]  p_Bonf=1 ns (McNemar exact)  gained 44 / lost 35 images
+    ResNet50        Score-CAM   heatmap alone 0.190 | Prior x heatmap 0.600 | diff vs Prior -0.037 [-0.090, +0.017]  p_Bonf=1 ns (McNemar exact)  gained 29 / lost 40 images
+    DenseNet121     Grad-CAM    heatmap alone 0.567 | Prior x heatmap 0.760 | diff vs Prior +0.123 [+0.067, +0.180]  p_Bonf=0.000152 *** (McNemar exact)  gained 55 / lost 18 images
+    DenseNet121     Grad-CAM++  heatmap alone 0.253 | Prior x heatmap 0.690 | diff vs Prior +0.053 [+0.000, +0.107]  p_Bonf=0.613 ns (McNemar exact)  gained 42 / lost 26 images
+    DenseNet121     Score-CAM   heatmap alone 0.250 | Prior x heatmap 0.637 | diff vs Prior +0.000 [-0.057, +0.053]  p_Bonf=1 ns (McNemar exact)  gained 33 / lost 33 images
+    EfficientNetB0  Grad-CAM    heatmap alone 0.410 | Prior x heatmap 0.700 | diff vs Prior +0.063 [+0.000, +0.123]  p_Bonf=0.527 ns (McNemar exact)  gained 55 / lost 36 images
+    EfficientNetB0  Grad-CAM++  heatmap alone 0.227 | Prior x heatmap 0.593 | diff vs Prior -0.043 [-0.107, +0.020]  p_Bonf=1 ns (McNemar exact)  gained 41 / lost 54 images
+    EfficientNetB0  Score-CAM   heatmap alone 0.330 | Prior x heatmap 0.600 | diff vs Prior -0.037 [-0.097, +0.027]  p_Bonf=1 ns (McNemar exact)  gained 40 / lost 51 images
+
+  IoU (mean, t=0.3-0.7)
+    Prior alone = 0.304
+    ResNet50        Grad-CAM    heatmap alone 0.197 | Prior x heatmap 0.200 | diff vs Prior -0.105 [-0.123, -0.087]  p_Bonf=3.77e-21 *** (Wilcoxon)
+    ResNet50        Grad-CAM++  heatmap alone 0.225 | Prior x heatmap 0.252 | diff vs Prior -0.053 [-0.064, -0.041]  p_Bonf=5.9e-15 *** (Wilcoxon)
+    ResNet50        Score-CAM   heatmap alone 0.172 | Prior x heatmap 0.268 | diff vs Prior -0.036 [-0.045, -0.027]  p_Bonf=1.08e-13 *** (Wilcoxon)
+    DenseNet121     Grad-CAM    heatmap alone 0.220 | Prior x heatmap 0.260 | diff vs Prior -0.045 [-0.060, -0.030]  p_Bonf=5.43e-07 *** (Wilcoxon)
+    DenseNet121     Grad-CAM++  heatmap alone 0.169 | Prior x heatmap 0.287 | diff vs Prior -0.017 [-0.026, -0.008]  p_Bonf=0.00205 ** (Wilcoxon)
+    DenseNet121     Score-CAM   heatmap alone 0.197 | Prior x heatmap 0.279 | diff vs Prior -0.025 [-0.034, -0.017]  p_Bonf=2.49e-08 *** (Wilcoxon)
+    EfficientNetB0  Grad-CAM    heatmap alone 0.147 | Prior x heatmap 0.201 | diff vs Prior -0.104 [-0.119, -0.088]  p_Bonf=2.54e-26 *** (Wilcoxon)
+    EfficientNetB0  Grad-CAM++  heatmap alone 0.113 | Prior x heatmap 0.173 | diff vs Prior -0.131 [-0.144, -0.118]  p_Bonf=6.59e-39 *** (Wilcoxon)
+    EfficientNetB0  Score-CAM   heatmap alone 0.169 | Prior x heatmap 0.214 | diff vs Prior -0.090 [-0.102, -0.078]  p_Bonf=2.28e-29 *** (Wilcoxon)
+
+  Reading: a positive, significant difference means the heatmap steers the Prior to the lesion
+  better than the Prior alone, i.e. it contains image-specific information. No difference means
+  the heatmap adds nothing measurable beyond where lesions usually are.

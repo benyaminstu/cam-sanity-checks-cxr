@@ -1,0 +1,10 @@
+model,method,n,pearson_mean,spearman_mean,spearman_median,spearman_ci_lo,spearman_ci_hi,frac_spearman_gt_0.5,passes
+ResNet50,Grad-CAM,40,-0.004,-0.037,-0.026,-0.109,0.035,0.0,True
+ResNet50,Grad-CAM++,40,0.896,0.901,0.912,0.884,0.917,1.0,False
+ResNet50,Score-CAM,40,0.804,0.816,0.853,0.776,0.852,0.975,False
+DenseNet121,Grad-CAM,40,0.008,0.015,-0.006,-0.065,0.094,0.05,True
+DenseNet121,Grad-CAM++,40,0.859,0.85,0.871,0.82,0.876,1.0,False
+DenseNet121,Score-CAM,40,0.858,0.866,0.916,0.826,0.902,1.0,False
+EfficientNetB0,Grad-CAM,40,-0.068,-0.135,-0.113,-0.213,-0.061,0.0,True
+EfficientNetB0,Grad-CAM++,40,0.91,0.894,0.91,0.876,0.909,1.0,False
+EfficientNetB0,Score-CAM,40,0.752,0.778,0.811,0.712,0.833,0.925,False
